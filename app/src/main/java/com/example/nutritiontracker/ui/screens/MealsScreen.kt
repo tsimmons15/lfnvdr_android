@@ -10,12 +10,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.nutritiontracker.ui.meals.Meal
+import androidx.navigation.NavHostController
+import com.example.nutritiontracker.domain.model.meal.Meal
 import com.example.nutritiontracker.ui.meals.MealCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MealsScreen() {
+fun MealsScreen(navController: NavHostController) {
     val meals = sampleMeals()
 
     Scaffold(

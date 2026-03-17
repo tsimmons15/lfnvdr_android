@@ -1,6 +1,6 @@
 package com.example.nutritiontracker.ui.screens
 
-import com.example.nutritiontracker.ui.log.LogEntry
+import com.example.nutritiontracker.domain.model.log.LogEntry
 import com.example.nutritiontracker.ui.log.LogItem
 
 import androidx.compose.material3.*
@@ -13,10 +13,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LogScreen() {
+fun LogScreen(navController: NavHostController) {
 
     val logs = sampleLogs()
 

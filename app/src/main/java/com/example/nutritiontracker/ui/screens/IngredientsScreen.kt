@@ -1,6 +1,6 @@
 package com.example.nutritiontracker.ui.screens
 
-import com.example.nutritiontracker.ui.ingredients.Ingredient
+import com.example.nutritiontracker.domain.model.ingredients.Ingredient
 import com.example.nutritiontracker.ui.ingredients.IngredientCard
 
 import androidx.compose.foundation.layout.*
@@ -12,10 +12,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.example.nutritiontracker.ui.navigation.ingredients.IngredientExpandableFabMenu
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun IngredientsScreen() {
+fun IngredientsScreen(navController: NavHostController) {
     val ingredients = sampleIngredients()
 
     Scaffold(
@@ -35,11 +37,11 @@ fun IngredientsScreen() {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = { /* add ingredient */ }
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = "Add Ingredient")
-            }
+            IngredientExpandableFabMenu(
+                onScanBarcode = { navController.navigate("ingredient_scanner") },
+                onManualLookup = { navController.navigate("ingredient_lookup") },
+                onManualEntry = { navController.navigate("ingredient_entry") }
+            )
         }
     ) { padding ->
         LazyColumn(
@@ -60,32 +62,28 @@ fun sampleIngredients(): List<Ingredient> {
 
     return listOf(
         Ingredient(
-            name = "Chicken Breast",
-            quantity = 2.0,
-            unit = "pieces",
-            category = "Protein",
-            icon = Icons.Filled.Restaurant
+            barcode = "00000000001",
+            product_name = "Chicken Breast",
+            product_category = "Protein",
+            product_brand = "Generic"
         ),
         Ingredient(
-            name = "Brown Rice",
-            quantity = 1.5,
-            unit = "cups",
-            category = "Grain",
-            icon = Icons.Filled.RiceBowl
+            barcode = "00000000002",
+            product_name = "Brown Rice",
+            product_category = "Grain",
+            product_brand = "Generic"
         ),
         Ingredient(
-            name = "Broccoli",
-            quantity = 200.0,
-            unit = "g",
-            category = "Vegetable",
-            icon = Icons.Filled.Eco
+            barcode = "00000000003",
+            product_name = "Broccoli",
+            product_category = "Vegetable",
+            product_brand = "Generic"
         ),
         Ingredient(
-            name = "Olive Oil",
-            quantity = 2.0,
-            unit = "tbsp",
-            category = "Fat",
-            icon = Icons.Filled.LocalDining
+            barcode = "00000000004",
+            product_name = "Olive Oil",
+            product_category = "Fat",
+            product_brand = "Generic"
         )
     )
 }

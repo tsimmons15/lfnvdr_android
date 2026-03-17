@@ -1,13 +1,18 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.dagger.hilt.android")
 }
 
 android {
     namespace = "com.example.nutritiontracker"
     compileSdk {
         version = release(36)
+    }
+
+    buildFeatures {
+        buildConfig = true
+        compose = true
     }
 
     defaultConfig {
@@ -36,10 +41,8 @@ android {
     kotlin {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            //freeCompilerArgs += listOf("-Xjvm-default=all", "-Xuse-kapt")
         }
-    }
-    buildFeatures {
-        compose = true
     }
 }
 
@@ -53,6 +56,21 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
+    implementation(libs.androidx.navigation.compose)
+
+    implementation(libs.hilt.android)
+    annotationProcessor(libs.hilt.compiler)
+
+    // ViewModel integration
+    implementation(libs.androidx.hilt.navigation.compose)
+
+    implementation(libs.retrofit)
+    implementation(libs.converter.moshi)
+
+    implementation(libs.okhttp)
+    implementation(libs.logging.interceptor)
+
+    implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
@@ -64,6 +82,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.camera.view)
     implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.foundation.layout)
 
     testImplementation(libs.junit)
 

@@ -1,4 +1,4 @@
-package com.example.nutritiontracker.ui.log
+package com.example.nutritiontracker.domain.model.log
 
 import androidx.compose.ui.graphics.vector.ImageVector
 

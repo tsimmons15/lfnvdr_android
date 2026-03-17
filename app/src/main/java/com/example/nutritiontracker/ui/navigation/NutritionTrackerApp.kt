@@ -13,22 +13,22 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
+import com.example.nutritiontracker.domain.model.navigation.Routes
 import com.example.nutritiontracker.ui.screens.*
+import com.example.nutritiontracker.ui.viewmodel.IngredientViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.HiltAndroidApp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NutritionTrackerApp() {
     val navController = rememberNavController()
+    val ingredientViewModel: IngredientViewModel = hiltViewModel()
 
-    val items = listOf(
-        Screen.Dashboard,
-        Screen.Meals,
-        Screen.Ingredients,
-        Screen.Log,
-        Screen.Scanner
-    )
 
     Scaffold(
         topBar = {
@@ -58,7 +58,7 @@ fun NutritionTrackerApp() {
                 val currentDestination =
                     navController.currentBackStackEntryAsState().value?.destination
 
-                items.forEach { screen ->
+                Routes.bottomNavItems.forEach { screen ->
                     NavigationBarItem(
                         label = { Text(screen.label) },
                         selected = currentDestination?.route == screen.route,
@@ -76,14 +76,20 @@ fun NutritionTrackerApp() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Dashboard.route,
+            startDestination = Routes.Dashboard.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable(Screen.Dashboard.route) { DashboardScreen() }
-            composable(Screen.Meals.route) { MealsScreen() }
-            composable(Screen.Ingredients.route) { IngredientsScreen() }
-            composable(Screen.Log.route) { LogScreen() }
-            composable(Screen.Scanner.route) { ScannerScreen({ x: String -> x }, {  }) }
+            composable(Routes.Dashboard.route) { DashboardScreen(navController) }
+            composable(Routes.Meals.route) { MealsScreen(navController) }
+            composable(Routes.Ingredients.route) { IngredientsScreen(navController) }
+            composable(Routes.Log.route) { LogScreen(navController) }
+            composable(Routes.IngredientScanner.route) {
+                ScannerScreen(
+                    navController,
+                    ingredientViewModel::onBarcodeDetected, { navController.popBackStack() })
+            }
+            composable(Routes.IngredientLookup.route) { IngredientLookupScreen(navController) }
+            composable(Routes.IngredientEntry.route) { IngredientEntryScreen(navController) }
         }
     }
 }

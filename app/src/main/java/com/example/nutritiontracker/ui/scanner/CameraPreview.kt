@@ -10,16 +10,22 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.example.nutritiontracker.domain.model.scanner.BarcodeAnalyzer
 
 @Composable
 fun CameraPreview(
     onBarcodeDetected: (String) -> Unit
 ) {
+
     val lifecycleOwner = LocalLifecycleOwner.current
+
+    Log.d("CameraLifecycle", lifecycleOwner.lifecycle.currentStateAsState().value.toString())
+    Log.d("LifecycleOwner", lifecycleOwner::class.java.name)
+
     var camera: Camera? = null
     AndroidView(
         modifier = Modifier.fillMaxSize(),
